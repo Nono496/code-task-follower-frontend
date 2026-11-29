@@ -54,7 +54,7 @@
 
         <p-inplace class="flex items-center" [disabled]="noUpdateAllowed()">
             <ng-template #display>
-                <h1 class="m-0">{{!p().name?.length ? 'Unnamed project' : p().name}}</h1>
+                <h1 class="m-0">{{!p().name.length ? 'Unnamed project' : p().name}}</h1>
             </ng-template>
             <ng-template #content let-closeCallback="closeCallback">
                 <span class="inline-flex items-center gap-2">

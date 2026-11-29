@@ -81,6 +81,10 @@ export class TaskComponent {
     if (this.fullTask.hasValue() && !this.fullTask.error() && this.fullTask.value()) {
       return this.fullTask.value();
     }
+
+    let t = this.lightTask();
+    t.name = this.lightTask().name ?? '';
+
     return this.lightTask();
   });
 

@@ -68,6 +68,7 @@ export class ProjectComponent {
 
   projectId = input<number | null | undefined>();
   project = this.projectService.get(this.projectId, {
+    name: '',
     color: '#00FF00',
   } as Project);
   projectTotalEstimatedTime = computed(() => {
