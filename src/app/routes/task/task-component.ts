@@ -64,7 +64,7 @@ export class TaskComponent {
   router = inject(Router);
   formService = inject(FormService);
   ItemType = ItemType;
-
+  
   taskService = inject(TaskService);
   authService = inject(AuthService);
   chronometerService = inject(ChronometerService);
@@ -85,12 +85,12 @@ export class TaskComponent {
   player = this.playerService.getItemPlayerResource(this.taskId, ItemType.Task);
   isAdmin = computed(() => this.taskId() === null || this.authService.isAdmin || (this.player.hasValue() && this.player.value().admin));
   noUpdateAllowed = computed(() => !this.isAdmin() && (!this.player.hasValue() || (this.player.value().read || !this.player.value().update)))
-
+  
   visible = model.required<boolean>();
   mainProjectId = input.required<number>();
   createCallback = input<(task: Task) => void>();
   deleteCallback = input<(task: Task) => void>();
-
+  
   states = this.projectService.getAllStates(this.mainProjectId);
   projects = inject(ProjectService).getAll();
   otherTasks = this.taskService.getAll();
@@ -108,7 +108,7 @@ export class TaskComponent {
       this.pip()?.nativeElement.scrollIntoView({behavior: 'smooth'});
     });
   }
-
+  
   playCurrentChronometerPart(playing: boolean, optionalNext?: () => void) {
     if (playing) {
       this.currentChronometerPartPlayingTime.set(Date.now() / 1000);
@@ -200,15 +200,15 @@ export class TaskComponent {
           });
         });
         break;
-
-      case 'chronometer_part':
+        
+        case 'chronometer_part':
         this.formService.confirmDelete(event, () => {
           this.formService.startSaveMessage('Chronometer part is being deleted...');
           
           this.chronometerService.deletePart(this.taskId()!, value.id).subscribe({
             next: () => {
               this.formService.endSaveMessage('Chronometer part has been deleted');
-
+              
               this.chronometer.update(c => {
                 c!.seconds -= value.seconds - this.currentChronometerPartTimeRecorded();
                 c!.parts = c!.parts?.filter(p => p.id !== value.id);
@@ -257,12 +257,12 @@ export class TaskComponent {
           ft!.tags = newTagList;
           return ft;
         });
-
+        
         this.tagToCreate.set({...this.initialTagToCreate});
       }
     );
   }
-
+  
   onSubmit(name: string, value: any, closeCallback?: () => any) {
     switch (name) {
       case 'tagToCreate':
