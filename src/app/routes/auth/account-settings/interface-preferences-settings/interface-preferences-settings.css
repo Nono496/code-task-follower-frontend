@@ -1,0 +1,28 @@
+@import '../../../../../styles.css';
+
+label {
+    @apply select-none;
+}
+input[type="radio"] {
+    @apply hidden;
+
+    + span {
+        @apply w-fit p-1 py-2 pb-0.5 mb-1.5 rounded-t-md font-semibold bg-surface-700;
+    }
+    &:checked + span {
+        @apply bg-primary text-primary-contrast;
+    }
+    &:hover:not(:checked) + span {
+        @apply bg-highlight;
+    }
+
+     + span + * {
+        @apply rounded-lg rounded-tl-none border-2 border-surface;
+    }
+    &:checked + span + * {
+        @apply border-primary;
+    }
+    &:hover:not(:checked) + span + * {
+        @apply border-(--p-highlight-background);
+    }
+}

@@ -10,14 +10,21 @@ import { Task } from '../../dtos/zod-schemas';
 import { ProjectService } from '../../services/project-service';
 import { TaskService } from '../../services/task-service';
 import { RouteItems } from '../../app.routes';
+import { LayoutItem, LayoutService as LayoutPreferenceService } from '../../services/layout-service';
 
 @Component({
   selector: 'app-dashboard',
   imports: [DataViewModule, TagModule, CardModule, NgStyle, DividerModule, ButtonModule, RouterLink],
   templateUrl: './dashboard-component.html',
   styleUrl: './dashboard-component.css',
+  host: {
+    '[class]': `'group ' + projectListPreference`
+  }
 })
 export class Dashboard {
+  layoutService = inject(LayoutPreferenceService);
+  projectListPreference: string = 'vertical';
+
   projects = inject(ProjectService).getAll();
   tasks = inject(TaskService).getAll();// TODO Apply filter to get only those in dev
 
@@ -32,5 +39,9 @@ export class Dashboard {
   editTask(taskId: number | null) {
     this.editedTaskId.set(taskId);
     this.isEditingTask.set(true);
+  }
+
+  constructor() {
+    this.projectListPreference = LayoutItem.projectList + '-' + (this.layoutService.getPreference(LayoutItem.projectList) ?? this.projectListPreference);
   }
 }
