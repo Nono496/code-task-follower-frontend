@@ -26,6 +26,7 @@ import { Router, RouterModule } from '@angular/router';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { MeterGroupModule } from 'primeng/metergroup';
+import { SliderModule } from 'primeng/slider';
 import { TabsModule } from 'primeng/tabs';
 import { UsersPermissionComponent } from '../users-permission-component.ts/users-permission-component';
 import { ItemType, PlayerService } from '../../services/player-service';
@@ -55,7 +56,8 @@ import { AuthService } from '../../services/auth-service';
     MeterGroupModule,
     TabsModule,
     UsersPermissionComponent,
-    NgTemplateOutlet
+    NgTemplateOutlet,
+    SliderModule
 ],
   templateUrl: './task-component.html',
   styleUrl: './task-component.css',
@@ -101,7 +103,16 @@ export class TaskComponent {
 
   pip = viewChild<ElementRef<HTMLDivElement>>('pip');
   chronometer = this.chronometerService.get(this.taskId);
-  currentChronometerPart = linkedSignal<ChronometerPart>(() => this.chronometer.value()?.parts?.at(0) ?? { description: 'blu'} as ChronometerPart);
+  currentChronometerPart = linkedSignal<ChronometerPart>(() => this.chronometer.value()?.parts?.at(0) ?? { description: ''} as ChronometerPart);
+  chronometerTimeDetails = linkedSignal<{hh: number, mm: number, ss: number}>(() => {
+    let seconds = this.currentChronometerPart().seconds;
+
+    let ss = seconds % 60;
+    let mm = (seconds % 3600 - ss) / 60;
+    let hh = (seconds - mm * 60 - ss) / 3600;
+
+    return { hh, mm, ss};
+  });
   changeCurrentChronometerPart(newPart: ChronometerPart) {
     this.playCurrentChronometerPart(false, () => {
       this.currentChronometerPart.set(newPart);
@@ -335,10 +346,12 @@ export class TaskComponent {
         this.formService.asyncOperation(
           this.chronometerService.editPart(this.task().id!, value),
           () => {
+            this.currentChronometerPart().seconds = value.seconds;
             this.chronometer.update(c => {
               c!.seconds = c!.parts!.reduce((prev, curr) => prev + curr.seconds, 0);
               return c;
             });
+
             closeCallback!();
           }
         );

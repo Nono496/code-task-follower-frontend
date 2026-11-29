@@ -340,12 +340,14 @@
                     </ng-template>
                     <ng-template #content let-closeCallback="closeCallback">
                         <span class="inline-flex items-center gap-2">
-                            <form #form="ngForm" (ngSubmit)="onSubmit('chronometerPart', currentChronometerPart(), () => closeCallback($event))" class="flex flex-col gap-4">
+                            @let totalSeconds = chronometerTimeDetails().ss + chronometerTimeDetails().mm * 60 + chronometerTimeDetails().hh * 3600;
+                            <form #form="ngForm" (ngSubmit)="onSubmit('chronometerPart', ({...currentChronometerPart(), seconds: totalSeconds - currentChronometerPartTimeRecorded()}), () => closeCallback($event))" class="flex flex-col gap-4">
                                 <div class="flex items-center gap-2">
-                                    <p-float-label>
-                                        <p-input-number name="chronometerPartSeconds" suffix=" seconds" [(ngModel)]="currentChronometerPart().seconds" mode="decimal" [min]="0" />
-                                        <label>{{(seconds | duration)}}</label>
-                                    </p-float-label>
+                                    <div class="flex gap-1">
+                                        <p-input-number [inputSize]="5" name="chronometerPartHh" suffix=" h" [(ngModel)]="chronometerTimeDetails().hh" mode="decimal" [min]="0" />
+                                        <p-input-number [inputSize]="4" name="chronometerPartMm" suffix=" m" [(ngModel)]="chronometerTimeDetails().mm" mode="decimal" [min]="0" [max]="60" />
+                                        <p-input-number [inputSize]="4" name="chronometerPartSs" suffix=" s" [(ngModel)]="chronometerTimeDetails().ss" mode="decimal" [min]="0" [max]="60" />
+                                    </div>
                                     <p-button type="submit" severity="contrast" icon="pi pi-check"></p-button>
                                 </div>
                             </form>
