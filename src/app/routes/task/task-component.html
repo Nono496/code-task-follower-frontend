@@ -324,7 +324,7 @@
             <!--<p-button severity="contrast" [outlined]="true" class="absolute right-0 top-0" icon="pi pi-window-minimize" (onClick)="onPipOpen(pip)"></p-button>-->
 
             <button (click)="playCurrentChronometerPart(!playing)" [ngStyle]="{'background-color': state.color + '88', 'border-width': playing ? 0 : '.85rem', 'color': 'var(--p-text-color)'}" class="rounded-full block w-40 h-40 relative cursor-pointer">
-                <i [class]="'pi pi-play'" style="font-size: 3rem"></i>
+                <i [class]="playing ? 'pi pi-stop' : 'pi pi-play'" style="font-size: 3rem"></i>
 
                 @if (playing) {
                     <i class="pi pi-spinner absolute left-0 top-0" style="font-size: 10rem; animation: fa-spin 60s infinite linear;"></i>
