@@ -11,7 +11,7 @@
     } @else if (projects.hasValue()) {
         <div class="flex justify-evenly items-baseline w-full sm:w-2/3 md:w-1/2"><h2>Projects</h2><a pButton [routerLink]="['/', RouteItems.Project]"><i class="pi pi-plus"></i></a></div>
 
-        <div class="collapse group-[.project-list-vertical]:visible w-full sm:w-2/3 md:w-1/2 max-h-100 overflow-y-scroll">
+        <div class="hidden group-[.project-list-vertical]:block w-full sm:w-2/3 md:w-1/2 max-h-100 overflow-y-scroll">
             <p-dataview [value]="projects.value()">
                 <ng-template #list let-items>
                     @for (item of items; track item.id) {
@@ -26,7 +26,7 @@
             </p-dataview>
         </div>
 
-        <div class="collapse group-[.project-list-grid]:visible w-full sm:w-2/3 md:w-1/2 max-h-100 overflow-y-scroll">
+        <div class="hidden group-[.project-list-grid]:block w-full sm:w-2/3 md:w-1/2 max-h-100 overflow-y-scroll">
             <p-dataview [value]="projects.value()" layout="grid" [rows]="9">
               <ng-template #grid let-items>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

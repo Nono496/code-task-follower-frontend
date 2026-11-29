@@ -1,4 +1,6 @@
-@import '../../../../styles.css';
+@import "primeicons/primeicons.css";
+@import 'tailwindcss';
+@import "tailwindcss-primeui";
 
 :host {
     @apply flex flex-col sm:flex-row gap-2 m-2;
